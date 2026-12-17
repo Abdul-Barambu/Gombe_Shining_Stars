@@ -2,7 +2,7 @@ import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { join } from 'path'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
-import {saveReceipt, listReceipts} from './db'
+import { registerIpc } from './ipc'
 
 function createWindow() {
   // Create the browser window.
@@ -49,8 +49,8 @@ app.whenReady().then(() => {
   app.on('browser-window-created', (_, window) => {
     optimizer.watchWindowShortcuts(window)
 
-    ipcMain.handle('receipt:save', (_e, r) => saveReceipt(r))
-    ipcMain.handle('receipt:list', () => listReceipts())
+    registerIpc()
+
   })
 
   // IPC test

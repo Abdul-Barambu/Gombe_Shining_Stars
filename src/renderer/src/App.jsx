@@ -1,25 +1,28 @@
 import { useEffect, useState } from 'react'
+import '@fontsource/poppins/400.css'
+import '@fontsource/poppins/600.css'
+import Sidebar from './components/Sidebar'
+import NewReceipt from './screens/NewReceipt/NewReceipt'
+import Records from './screens/Records/Records'
+import Settings from './screens/Settings/Settings'
+import Toast from './components/Toast'
+import './styles.css'
+
+const screens = { 'New receipt': NewReceipt, Records, Settings }
 
 export default function App() {
-  const [list, setList] = useState([])
-  const load = () => window.api.listReceipts().then(setList)
-  useEffect(() => { load() }, [])
-
-  const add = async () => {
-    await window.api.saveReceipt({
-      date: '2026-12-16', student: 'Test Student', section: 'Primary',
-      class: 'Primary 1', arm: 'A', purpose: 'School fees', total: 5000,
-      term: 'First Term', session: '2026/2027'
-    })
-    load()
-  }
-
+  const [page, setPage] = useState('Records')
+  const [visit, setVisit] = useState(0)
+  const [school, setSchool] = useState({})
+  const loadSchool = () => window.api.getSettings().then(setSchool)
+  useEffect(() => { loadSchool() }, [])
+  const Screen = screens[page]
   return (
-    <div>
-      <button onClick={add}>Save test receipt</button>
-      {list.map((r) => (
-        <p key={r.id}>#{r.number} {r.student}, {r.class}{r.arm}, {r.purpose}, ₦{r.total_kobo / 100}</p>
-      ))}
+    <div className="app">
+      <Sidebar items={Object.keys(screens)} current={page} logo={school.logo} name={school.name}
+        onPick={(p) => { setPage(p); setVisit(visit + 1) }} />
+      <main><Screen key={visit} onSaved={loadSchool} /></main>
+      <Toast />
     </div>
   )
 }
