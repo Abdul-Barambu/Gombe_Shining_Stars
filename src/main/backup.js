@@ -10,7 +10,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const naira = (kobo) => '₦' + (kobo / 100).toLocaleString('en-NG')
 
 function html(school, title, rows) {
-  const body = rows.map((r) => `<tr><td>${String(r.number).padStart(4, '0')}</td><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.purpose)}</td><td>${esc(r.term)}, ${esc(r.session)}</td><td>${naira(r.total_kobo)}</td></tr>`).join('')
+  const body = rows.map((r) => `<tr><td>${esc(r.ref)}</td><td>${esc(r.date)}</td><td>${esc(r.student)}</td><td>${esc(r.purpose)}</td><td>${esc(r.term)}, ${esc(r.session)}</td><td>${naira(r.total_kobo)}</td></tr>`).join('')
   return `<!doctype html><meta charset="utf-8"><style>body{font:12px 'Segoe UI',sans-serif}h1,h2{margin:0 0 6px;color:#1f1a70}table{width:100%;border-collapse:collapse;margin-top:14px}th,td{border:1px solid #bbb;padding:6px;text-align:left}thead{display:table-header-group}</style>
   <h1>${esc(school.name)}</h1><h2>${esc(title)}</h2>
   ${rows.length ? `<table><thead><tr><th>No.</th><th>Date</th><th>Student</th><th>Purpose</th><th>Term</th><th>Total</th></tr></thead><tbody>${body}</tbody></table>` : '<p>No receipts yet.</p>'}`

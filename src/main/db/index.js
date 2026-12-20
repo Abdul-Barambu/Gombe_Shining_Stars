@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3'
 import { app } from 'electron'
 import { join } from 'path'
+import { migrate } from './migrate'
 
 let db
 export function getDb() {
@@ -15,6 +16,7 @@ export function getDb() {
       class TEXT NOT NULL, arm TEXT NOT NULL DEFAULT '', purpose TEXT NOT NULL,
       total_kobo INTEGER NOT NULL, term TEXT NOT NULL, session TEXT NOT NULL);
   `)
+  migrate(db)
   return db
 }
 

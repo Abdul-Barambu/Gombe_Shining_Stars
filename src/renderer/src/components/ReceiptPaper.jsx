@@ -3,7 +3,7 @@ export const dmy = (d) => d.split('-').reverse().join('/')
 export const naira = (n) => '₦' + Number(n).toLocaleString('en-NG')
 
 export const fromRecord = (r) => ({
-  number: r.number, date: r.date, student: r.student, className: r.class + r.arm,
+  ref: r.ref, date: r.date, student: r.student, className: r.class + r.arm,
   purpose: r.purpose, total: r.total_kobo / 100, term: `${r.term}, ${r.session}`
 })
 
@@ -27,7 +27,7 @@ export default function ReceiptPaper({ school, data }) {
           {school.phone && <div>{school.phone}</div>}
         </div>
       </div>
-      <div className="meta"><strong>RECEIPT No. {pad(data.number)}</strong><span>Date: {dmy(data.date)}</span></div>
+      <div className="meta"><strong>RECEIPT No. {data.ref}</strong><span>Date: {dmy(data.date)}</span></div>
       {line('Name', data.student)}
       {line('Class', data.className)}
       {line('Term', data.term)}

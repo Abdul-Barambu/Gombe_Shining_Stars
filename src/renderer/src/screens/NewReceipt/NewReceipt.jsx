@@ -10,7 +10,7 @@ export default function NewReceipt() {
   const [form, setForm] = useState(blank)
   const [classes, setClasses] = useState([])
   const [school, setSchool] = useState(null)
-  const [next, setNext] = useState(1)
+  const [next, setNext] = useState('')
   const [saved, setSaved] = useState(null)
   const [busy, setBusy] = useState(false)
 
@@ -55,7 +55,7 @@ export default function NewReceipt() {
 
   if (!school) return null
   const data = saved ? fromRecord(saved) : {
-    number: next, date: form.date, student: form.student || 'Student name', className: chosen?.label || 'Class',
+    ref: next, date: form.date, student: form.student || 'Student name', className: chosen?.label || 'Class',
     purpose: form.purpose, total: amount > 0 ? amount : 0, term: `${school.term}, ${school.session}` }
   return (
     <>

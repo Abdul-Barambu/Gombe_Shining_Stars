@@ -11,7 +11,7 @@ import './styles.css'
 const screens = { 'New receipt': NewReceipt, Records, Settings }
 
 export default function App() {
-  const [page, setPage] = useState('Records')
+  const [page, setPage] = useState('New receipt')
   const [visit, setVisit] = useState(0)
   const [school, setSchool] = useState({})
   const loadSchool = () => window.api.getSettings().then(setSchool)
