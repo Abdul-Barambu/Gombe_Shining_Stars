@@ -1,9 +1,9 @@
 {
   "name": "school-receipts",
   "version": "1.0.0",
-  "description": "An Electron application with React",
+  "description": "Receipt writing and record keeping for Gombe Shining Stars College",
   "main": "./out/main/index.js",
-  "author": "example.com",
+  "author": "Orellions Limited",
   "homepage": "https://electron-vite.org",
   "scripts": {
     "format": "prettier --write .",
