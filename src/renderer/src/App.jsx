@@ -16,6 +16,7 @@ export default function App() {
   const [school, setSchool] = useState({})
   const loadSchool = () => window.api.getSettings().then(setSchool)
   useEffect(() => { loadSchool() }, [])
+  useEffect(() => { if (school.name) document.title = school.name }, [school.name])
   const Screen = screens[page]
   return (
     <div className="app">

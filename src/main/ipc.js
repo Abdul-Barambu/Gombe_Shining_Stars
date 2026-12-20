@@ -7,5 +7,8 @@ import { saveReceipt, listReceipts, nextNumber } from './db/receipts'
 
 export function registerIpc() {
   const api = { getSettings, saveSettings, listClasses, saveClass, removeClass, saveReceipt, listReceipts, nextNumber, backup, restore }
-  Object.entries(api).forEach(([name, fn]) => ipcMain.handle(name, (_e, arg) => fn(arg)))
+  Object.entries(api).forEach(([name, fn]) => {
+    ipcMain.removeHandler(name)
+    ipcMain.handle(name, (_e, arg) => fn(arg))
+  })
 }

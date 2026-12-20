@@ -1,7 +1,7 @@
 import { app, dialog, BrowserWindow } from 'electron'
 import { mkdir, writeFile, rm } from 'fs/promises'
 import { join } from 'path'
-import { getDb } from './db'
+import { getDb } from './db/index'
 import { getSettings } from './db/settings'
 import { listClasses } from './db/classes'
 
@@ -19,7 +19,7 @@ function html(school, title, rows) {
 export async function backup() {
   const { canceled, filePaths } = await dialog.showOpenDialog({
     title: 'Choose where to save the backup', properties: ['openDirectory', 'createDirectory'] })
-  if (canceled) return ''
+  if (canceled) return {}
 
   const stamp = new Date().toLocaleString('sv').replace(' ', ' at ').replace(/:/g, '-')
   const root = join(filePaths[0], `Receipts backup ${stamp}`)
@@ -35,11 +35,15 @@ export async function backup() {
   listClasses().forEach((c) => c.arms.split(', ').forEach((a) => group(c.section, c.name + a)))
   receipts.forEach((r) => group(r.section, r.class + r.arm).rows.push(r))
 
+  await mkdir(root, { recursive: true })
+  // The restore file comes first, because it is the part that matters most
+  await getDb().backup(join(root, 'Restore file (do not delete).db'))
+
   const school = getSettings()
   const temp = join(app.getPath('temp'), 'gssc-backup.html')
-  const win = new BrowserWindow({ show: false })
+  let win
   try {
-    await mkdir(root, { recursive: true })
+    win = new BrowserWindow({ show: false })
     for (const g of groups.values()) {
       const dir = join(root, safe(g.section), safe(g.name))
       await mkdir(dir, { recursive: true })
@@ -47,11 +51,12 @@ export async function backup() {
       await win.loadFile(temp)
       await writeFile(join(dir, `${safe(g.name)} records.pdf`), await win.webContents.printToPDF({ pageSize: 'A4' }))
     }
-    // Needed to restore the app on another computer
-    await getDb().backup(join(root, 'Restore file (do not delete).db'))
+  } catch (e) {
+    console.error(e)
+    return { error: true, message: `Restore file saved, but the PDFs failed: ${e.message}` }
   } finally {
-    win.destroy()
+    win?.destroy()
     await rm(temp, { force: true })
   }
-  return 'Backup saved'
+  return { message: 'Backup saved' }
 }

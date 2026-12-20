@@ -2,7 +2,7 @@ import { app, dialog } from 'electron'
 import { copyFile } from 'fs/promises'
 import { join } from 'path'
 import Database from 'better-sqlite3'
-import { getDb, closeDb } from './db'
+import { getDb, closeDb } from './db/index'
 
 function isBackup(file) {
   let test

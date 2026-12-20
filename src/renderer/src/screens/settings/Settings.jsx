@@ -15,10 +15,10 @@ export default function Settings({ onSaved }) {
   const runBackup = async () => {
     setBusy(true)
     try {
-      const m = await window.api.backup()
-      if (m) notify(m)
-    } catch {
-      notify('Backup failed. Check the drive and try again.', true)
+      const r = await window.api.backup()
+      if (r.message) notify(r.message, r.error)
+    } catch (e) {
+      notify('Backup failed: ' + String(e.message).replace(/^Error invoking remote method '\w+': (Error: )?/, ''), true)
     }
     setBusy(false)
   }
