@@ -2,9 +2,15 @@ import { randomUUID } from 'crypto'
 import { getDb } from './index'
 
 export function saveReceipt(r) {
-  getDb().prepare(`INSERT INTO receipts (id, date, student, section, class, arm, purpose, total_kobo, term, session)
+  const info = getDb().prepare(`INSERT INTO receipts (id, date, student, section, class, arm, purpose, total_kobo, term, session)
     VALUES (@id, @date, @student, @section, @class, @arm, @purpose, @total_kobo, @term, @session)`)
     .run({ ...r, id: randomUUID(), total_kobo: Math.round(r.total * 100) })
+  return getDb().prepare('SELECT * FROM receipts WHERE number = ?').get(info.lastInsertRowid)
+}
+
+export function nextNumber() {
+  const row = getDb().prepare("SELECT seq FROM sqlite_sequence WHERE name = 'receipts'").get()
+  return (row ? row.seq : 0) + 1
 }
 
 export function listReceipts({ className, arm, term, search, page, size }) {

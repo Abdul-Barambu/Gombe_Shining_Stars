@@ -57,3 +57,26 @@ button.round:hover:not(:disabled) { background: #1f4496; color: #fff; }
 .actions .green, .actions .green:hover { background: #1d7a46; }
 .actions button:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(23,32,51,.2); }
 .toast.bad span { background: #c8272d; }
+.newgrid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(380px, 460px); gap: 28px; align-items: start; }
+@media (max-width: 1150px) { .newgrid { grid-template-columns: 1fr; } }
+.formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 24px; }
+.formgrid input, .formgrid select { width: 100%; height: 48px; }
+.wide { grid-column: 1 / -1; height: 52px; font-size: 16px; }
+.paperwrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.paper { width: 100%; max-width: 460px; background: #fff; padding: 28px; border-radius: 6px; border: 1px solid #dbe1ee; box-shadow: 0 6px 20px rgba(31,26,112,.12); font-size: 13px; }
+.paper .head { display: flex; align-items: center; gap: 14px; padding-bottom: 12px; border-bottom: 3px solid #1f1a70; }
+.paper .head img { width: 70px; height: 74px; object-fit: contain; }
+.paper h2 { margin: 0 0 3px; font-size: 18px; color: #1f1a70; }
+.paper .meta { display: flex; justify-content: space-between; margin: 16px 0 6px; }
+.paper .line { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px dashed #b8bfcc; }
+.paper .line strong { text-align: right; }
+.paper .total { font-size: 17px; font-weight: 700; border-bottom: 2px solid #172033; padding: 12px 0; margin-top: 6px; }
+.paper .sign { margin-top: 48px; width: 200px; border-top: 1px solid #172033; padding-top: 6px; }
+.printbtn { display: flex; align-items: center; gap: 10px; }
+@media print {
+  body * { visibility: hidden; }
+  .paper, .paper * { visibility: visible; }
+  .paper { position: absolute; left: 0; top: 0; width: 100%; max-width: none; border: 0; box-shadow: none; }
+  body { background: #fff; }
+  .app { height: auto; }
+}
